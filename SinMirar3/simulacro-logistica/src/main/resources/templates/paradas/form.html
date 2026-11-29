@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments :: head('Parada')}"></head>
+
+<body>
+    <nav th:replace="~{fragments :: nav}"></nav>
+    <main class="container">
+        <h1>Nueva parada</h1>
+        <div class="panel">
+            <form th:action="${parada.id == null} ? @{/paradas} : @{'/paradas/' + ${parada.id}}" method="post"
+                th:object="${parada}">
+
+                <!-- TODO EXAMEN (Tarea 2): Implementar formulario de alta de parada.
+             Campos: vehiculo (select), destino (select), fechaPrevista, fechaLlegada, observaciones. -->
+                <p class="muted">TODO: Implementar el formulario de parada.</p>
+                <p class="error" th:if="${error}" th:text="${error}"></p>
+                <div>
+                    <label>Vehículo</label>
+                    <select th:field="*{vehiculoId}">
+                        <option th:each="v : ${vehiculos}" th:value="${v.id}"
+                            th:text="${v.matricula + ' - ' + v.marca + ' ' + v.modelo}"></option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Destino</label>
+                    <select th:field="*{destinoId}">
+                        <option th:each="d : ${destinos}" th:value="${d.id}" th:text="${d.nombre + ' - ' + d.ciudad}">
+                        </option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>FechaPrevista</label><input type="date" th:field="*{fechaPrevista}" required>
+                </div>
+
+                <div>
+                    <label>FechaLlegada</label><input type="date" th:field="*{fechaLlegada}">
+                </div>
+
+                <div>
+                    <label>Observaciones</label><input type="text" th:field="*{observaciones}">
+                </div>
+
+
+                <div class="form-actions">
+                    <a class="btn secondary" th:href="@{/paradas}">Volver</a>
+                </div>
+                <div class="form-actions">
+                    <button class="btn" type="submit">Guardar</button>
+                    <a class="btn secondary" th:href="@{/paradas}">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+
+</html>

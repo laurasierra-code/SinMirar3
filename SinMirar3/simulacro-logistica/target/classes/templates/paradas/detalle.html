@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Detalle parada')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container">
+    <div class="header-row">
+        <h1>Detalle de la parada</h1>
+        <div class="actions">
+            <a class="btn secondary" th:href="@{/paradas}">Volver</a>
+        </div>
+    </div>
+
+    <!-- TODO EXAMEN (Tarea 2): Mostrar la información del DTO de parada mediante Thymeleaf.
+         Campos del DTO a exponer: id, vehiculoId, vehiculoMatricula, vehiculoDescripcion,
+         destinoId, destinoNombre, destinoCiudad, fechaPrevista, fechaLlegada, observaciones. -->
+    <div class="panel">
+        <p class="muted">TODO: Implementar el detalle de parada.</p>
+        <div class="detail-item"><strong>ID</strong><div th:text="${parada.id}"></div></div>
+        <div class="detail-item"><strong>VehiculoID</strong><div th:text="${parada.vehiculoId}"></div></div>
+        <div class="detail-item"><strong>vehiculoMatricula</strong><div th:text="${parada.vehiculoMatricula}"></div></div>
+        <div class="detail-item"><strong>VehiculoDescripcion</strong><div th:text="${parada.vehiculoDescripcion}"></div></div>
+        <div class="detail-item"><strong>DestinoId</strong><div th:text="${parada.destinoId}"></div></div>
+        <div class="detail-item"><strong>DestinoNombre</strong><div th:text="${parada.destinoNombre}"></div></div>
+        <div class="detail-item"><strong>DestinoCiudad</strong><div th:text="${parada.destinoCiudad}"></div></div>
+        <div class="detail-item"><strong>FechaPrevista</strong><div th:text="${parada.fechaPrevista}"></div></div>
+        <div class="detail-item"><strong>FechaLlegada</strong><div th:text="${parada.fechaLlegada}"></div></div>
+        <div class="detail-item"><strong>Observaciones</strong><div th:text="${parada.observaciones}"></div></div>
+
+    </div>
+</main>
+</body>
+</html>
